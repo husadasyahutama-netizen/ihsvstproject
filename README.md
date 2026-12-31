@@ -83,8 +83,8 @@ override folder (`/D=C:\...`), dan pilihan bahasa Inggris / Indonesia.
 Setelah install, lakukan *rescan* plugin di DAW agar VST3 terdeteksi.
 
 Alternatif tanpa instalasi lokal: workflow GitHub Actions
-`.github/workflows/windows-installer.yml` membangun installer pada `windows-latest`
-dan mengunggahnya sebagai artefak (jalankan via *Run workflow* atau push tag `v*`).
+`.github/workflows/windows-installer.yml` membangun installer pada `windows-2022`
+(VS 2022) dan mengunggahnya sebagai artefak (jalankan via *Run workflow* atau push tag `v*`).
 
 ## Fitur yang sudah diimplementasikan
 
