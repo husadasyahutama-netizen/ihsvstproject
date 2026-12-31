@@ -1,6 +1,5 @@
 #include "PluginProcessor.h"
-
-#include <juce_core/xml/juce_XmlDocument.h>
+#include "PluginEditor.h"
 
 #include <algorithm>
 #include <cstring>
@@ -99,7 +98,7 @@ void B3CoreProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::Midi
 
     if (buffer.getNumChannels() < 2) return;
 
-    auto** channels = buffer.getArrayOfWritePointers();
+    auto* const* channels = buffer.getArrayOfWritePointers();
     const int total = buffer.getNumSamples();
 
     // The core processes arbitrary block lengths; chunking keeps the pointer
@@ -128,7 +127,7 @@ void B3CoreProcessor::getStateInformation (juce::MemoryBlock& destData)
     state.setProperty ("preset", mPresetIndex, nullptr);
 
     const juce::String xml = state.toXmlString();
-    const int bytes = xml.getBytesInUTF8Encoding();
+    const int bytes = static_cast<int> (xml.getNumBytesAsUTF8());
     destData.setSize (static_cast<size_t> (bytes) + 1);
     std::memcpy (destData.getData(), xml.toRawUTF8(), static_cast<size_t> (bytes) + 1);
 }
