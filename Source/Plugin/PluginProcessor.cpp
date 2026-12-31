@@ -1,6 +1,6 @@
 #include "PluginProcessor.h"
 
-#include <juce_xml/juce_xml.h>
+#include <juce_core/xml/juce_XmlDocument.h>
 
 #include <algorithm>
 #include <cstring>

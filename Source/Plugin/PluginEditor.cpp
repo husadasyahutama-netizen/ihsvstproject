@@ -76,12 +76,12 @@ void B3Drawbar::mouseDown (const juce::MouseEvent& e)
         return;
     }
     dragging = true;
-    setFromY (e.getY());
+    setFromY (e.getPosition().y);
 }
 
 void B3Drawbar::mouseDrag (const juce::MouseEvent& e)
 {
-    if (dragging) setFromY (e.getY());
+    if (dragging) setFromY (e.getPosition().y);
 }
 
 void B3Drawbar::mouseUp (const juce::MouseEvent&) { dragging = false; }
