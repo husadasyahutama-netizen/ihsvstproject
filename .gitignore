@@ -1,0 +1,11 @@
+build/
+*.o
+*.a
+*.so
+*.vst3/
+*.component/
+*.app/
+*.wav
+*.exe
+*.dll
+.DS_Store
